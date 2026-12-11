@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <link rel="icon" type="image/svg+xml" href="/researchmate-core.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #06121f;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        background: #edf5f9;
+      }
+      body {
+        margin: 0;
+        background: inherit;
+      }
+    </style>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('researchmate.theme')
+        const preference = ['dark', 'light', 'system'].includes(savedTheme) ? savedTheme : 'dark'
+        const systemPrefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme =
+          preference === 'system' ? (systemPrefersDark ? 'dark' : 'light') : preference
+        document.documentElement.dataset.themePreference = preference
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+        document.documentElement.dataset.themePreference = 'dark'
+      }
+    </script>
+    <title>ResearchMate AI — Academic Intelligence</title>
+  </head>
+  <body class="bg-rm-bg text-rm-ink antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
